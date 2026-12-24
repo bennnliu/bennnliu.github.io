@@ -1,0 +1,189 @@
+/* P4: components that appear only on sub-pages.
+   Colours, font and sizes come from core.css; vertical space is in --lh. */
+
+/* ---------- block rhythm ---------- */
+
+/* margin-left is left alone: core's .sb gives the body indent. */
+.page-sub :is(.title, .prose, .opts, .facts, .defs, .entry, .fig, .links, .index, .out, .comment) {
+  margin-top: 0;
+  margin-right: 0;
+  margin-bottom: 0;
+}
+
+.page-sub .sb + .sb { margin-top: var(--lh); }
+
+/* ---------- text ---------- */
+
+.page-sub .title,
+.page-sub .entry-h {
+  font: inherit;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.page-sub .title b { white-space: nowrap; }
+
+.page-sub .prose,
+.page-sub .entry,
+.page-sub .defs { max-width: 80ch; }
+
+.page-sub .out,
+.page-sub .comment { overflow-wrap: anywhere; }
+
+.page-sub .comment { color: var(--muted); }
+
+/* wrapped options hang 4ch under the command */
+.page-sub .opts {
+  padding-left: 4ch;
+  text-indent: -4ch;
+}
+
+.page-sub .opt {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- facts ---------- */
+
+.page-sub .facts > div {
+  display: grid;
+  grid-template-columns: 12ch minmax(0, 1fr);
+}
+
+.page-sub .facts dt { font-weight: 700; }
+.page-sub .facts dd { margin: 0; }
+
+/* ---------- definition lists ---------- */
+
+.page-sub .defs > div + div { margin-top: var(--lh); }
+.page-sub .defs dt { font-weight: 700; }
+
+.page-sub .defs dd {
+  margin: 0 0 0 4ch;
+  overflow-wrap: anywhere;
+}
+
+.page-sub .defs.keys > div {
+  display: grid;
+  grid-template-columns: 18ch minmax(0, 1fr);
+  margin-top: 0;
+}
+
+.page-sub .defs.keys dd { margin: 0; }
+
+/* ---------- entries ---------- */
+
+.page-sub .entry-meta {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* nested blocks sit on the entry's own left edge */
+.page-sub .entry .bul,
+.page-sub .entry .fig { margin: 0; }
+
+.page-sub .entry .fig { margin-top: var(--lh); }
+
+.page-sub .bul {
+  padding: 0;
+  list-style: none;
+}
+
+.page-sub .bul li {
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+
+.page-sub .bul li::before { content: "- "; }
+
+/* ---------- figures ---------- */
+
+.page-sub .fig pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.page-sub .fig figcaption {
+  margin-top: var(--lh);
+  color: var(--muted);
+}
+
+/* ---------- see also ---------- */
+
+.page-sub .links {
+  padding: 0;
+  list-style: none;
+}
+
+.page-sub .links li { display: inline; }
+.page-sub .links li:not(:last-child)::after { content: ", "; }
+.page-sub .links a { white-space: nowrap; }
+
+/* ---------- index ---------- */
+
+.page-sub .index {
+  padding: 0;
+  list-style: none;
+}
+
+/* no margin or left padding here: core uses them for the selected bar */
+.page-sub .index li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20ch minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.page-sub .index a { justify-self: start; }
+
+/* wrapped descriptions hang under the text, past the "- " */
+.page-sub .index-d {
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 599.98px) {
+  .page-sub .facts > div,
+  .page-sub .defs.keys > div,
+  .page-sub .index li { grid-template-columns: minmax(0, 1fr); }
+
+  .page-sub .facts dd,
+  .page-sub .defs dd,
+  .page-sub .defs.keys dd { margin-left: 2ch; }
+
+  .page-sub .defs.keys > div + div { margin-top: var(--lh); }
+
+  .page-sub .index-d { padding-left: 4ch; }
+
+  .page-sub .links li { display: block; }
+  .page-sub .links li:not(:last-child)::after { content: none; }
+}
+
+/* ---------- touch ---------- */
+
+@media (hover: none) and (pointer: coarse) {
+  .page-sub .links li { display: block; }
+  .page-sub .links li:not(:last-child)::after { content: none; }
+
+  .page-sub .links a,
+  .page-sub .index a,
+  .page-sub .defs a {
+    display: inline-flex;
+    align-items: center;
+    padding-block: calc((44px - var(--lh)) / 2);
+  }
+
+  .page-sub .index li { align-items: center; }
+}
+
+/* stacked rows: keep each name against its own description */
+@media (max-width: 599.98px) and (hover: none) and (pointer: coarse) {
+  .page-sub .index a { align-items: flex-end; }
+}
+
+/* The shell has no NAME label above its title, so the title sits flush left like the prompts. */
+.page-sub.page-shell .title { margin-left: 0; }

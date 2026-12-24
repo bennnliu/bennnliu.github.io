@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benjamin Liu - man benjamin</title>
+<meta name="description" content="Benjamin Liu, software engineer and CS student at Stony Brook. Projects, experience, skills and resume, laid out as a Unix manual page.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/pages.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="js/man.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+<main class="screen" id="screen">
+
+  <article class="page page-home is-active" id="benjamin" data-name="benjamin" data-section="1"
+           data-title="Benjamin Liu - man benjamin" tabindex="-1">
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man benjamin</b></p>
+    <div class="mast" aria-hidden="true"><span>BENJAMIN(1)</span><span class="mast-mid">Portfolio Manual</span><span>BENJAMIN(1)</span></div>
+
+    <section class="sec">
+      <div class="sh" aria-hidden="true">NAME</div>
+      <div class="sb name-wrap"><h1 class="name">Benjamin Liu</h1></div>
+      <p class="sb tagline"><b>Software engineer</b> and CS student at Stony Brook, expected May 2029. New York.</p>
+    </section>
+
+    <section class="sec">
+      <h2 class="sh" id="h-synopsis">SYNOPSIS</h2>
+      <nav class="sb synopsis" aria-labelledby="h-synopsis">
+        <b class="syn-cmd">benjamin</b>
+        <a class="chip" href="#projects">[ <span class="w">projects</span> ]</a>
+        <a class="chip" href="#experience">[ <span class="w">experience</span> ]</a>
+        <a class="chip" href="#skills">[ <span class="w">skills</span> ]</a>
+        <a class="chip" href="#about">[ <span class="w">about</span> ]</a>
+        <a class="chip" href="#resume">[ <span class="w">resume</span> ]</a>
+        <a class="chip" href="#contact">[ <span class="w">contact</span> ]</a>
+      </nav>
+    </section>
+
+    <section class="sec">
+      <h2 class="sh">NOW</h2>
+      <p class="sb"><b>Machine Learning Lead at CRIZM.</b> Graph neural networks that classify student coding errors at 75% accuracy.</p>
+    </section>
+
+    <section class="sec" id="projects" aria-labelledby="h-projects">
+      <h2 class="sh" id="h-projects">PROJECTS</h2>
+      <ul class="sb projs">
+        <li class="proj is-selected" data-row>
+          <a class="proj-name" href="#brookrents" data-default-sel>BrookRents</a>
+          <p class="proj-desc"><span class="ln">Student housing site with 20+ daily users.</span> <span class="ln">1,000+ unauthorized requests blocked.</span></p>
+          <p class="proj-stack">PostgreSQL, Express, React, Node, ArcJet</p>
+        </li>
+        <li class="proj" data-row>
+          <a class="proj-name" href="#solquest">SolQuest</a>
+          <p class="proj-desc"><span class="ln">Arcade shooter built in 24 hours by a team of 4.</span> <span class="ln"><b>Won Best Beginner Hackers</b>, HopperHacks 2026.</span></p>
+          <p class="proj-stack">React, Django, Phaser</p>
+        </li>
+        <li class="proj" data-row>
+          <a class="proj-name" href="#deskbot">Deskbot</a>
+          <p class="proj-desc"><span class="ln">Robot that spots a messy desk and drives itself.</span> <span class="ln">A neural network learned to drive it in simulation.</span></p>
+          <p class="proj-stack">OpenCV, Raspberry Pi Pico</p>
+        </li>
+        <li class="proj" data-row>
+          <a class="proj-name" href="#project-quack">Project Quack</a>
+          <p class="proj-desc"><span class="ln">Day-trading model, an LSTM neural network.</span> <span class="ln">Trained on 10 million+ rows of data.</span></p>
+          <p class="proj-stack">TensorFlow, Keras</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sh">SEE ALSO</h2>
+      <ul class="sb also">
+        <li><span class="also-k">GitHub</span> <a class="ext" href="https://github.com/bennnliu" target="_blank" rel="noopener noreferrer">github.com/bennnliu</a></li>
+        <li><span class="also-k">LinkedIn</span> <a class="ext" href="https://linkedin.com/in/bennnliu8067" target="_blank" rel="noopener noreferrer">linkedin.com/in/bennnliu8067</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="page page-sub" id="brookrents" data-name="brookrents" data-section="1"
+           data-title="brookrents(1) - Benjamin Liu" tabindex="-1">
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man brookrents</b></p>
+    <div class="mast" aria-hidden="true"><span>BROOKRENTS(1)</span><span class="mast-mid">Portfolio Manual</span><span>BROOKRENTS(1)</span></div>
+    <section class="sec">
+      <div class="sh" aria-hidden="true">NAME</div>
+      <h1 class="sb title"><b>brookrents</b> - housing for Stony Brook students</h1>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SYNOPSIS</h2>
+      <p class="sb opts"><b>brookrents</b> <span class="opt">[ PostgreSQL ]</span> <span class="opt">[ Express ]</span> <span class="opt">[ React ]</span> <span class="opt">[ Node ]</span> <span class="opt">[ ArcJet ]</span> <span class="opt">[ Render ]</span></p>
+    </section>
+    <section class="sec">
+      <h2 class="sh">DESCRIPTION</h2>
+      <p class="sb prose">A full-stack web application that matches Stony Brook students with local housing. It is built on the PERN stack with a serverless database, and was deployed and hosted on Render.</p>
+      <dl class="sb facts">
+        <div><dt>80+</dt><dd>students matched with local housing</dd></div>
+        <div><dt>20+</dt><dd>daily users</dd></div>
+        <div><dt>1,000+</dt><dd>unauthorized requests blocked</dd></div>
+      </dl>
+      <figure class="sb fig">
+<pre role="img" aria-label="The BrookRents stack: a React site, an Express API on Node with authentication, authorization and ArcJet rate limiting and bot detection, and a serverless PostgreSQL database, hosted on Render.">
++--------------------------------+
+| React             the site     |
++--------------------------------+
+| Express on Node   the API      |
+|   authentication               |
+|   authorization                |
+|   ArcJet: rate limiting,       |
+|           bot detection        |
++--------------------------------+
+| PostgreSQL        serverless   |
++--------------------------------+
+  hosted on Render</pre>
+        <figcaption>The stack, top to bottom.</figcaption>
+      </figure>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SECURITY</h2>
+      <p class="sb prose">Authentication and authorization run through a custom pipeline. ArcJet adds rate limiting and bot detection in front of the users and the database. Together they blocked 1,000+ unauthorized requests.</p>
+    </section>
+    <section class="sec">
+      <h2 class="sh">HISTORY</h2>
+      <p class="sb prose">October 2025 – February 2026.</p>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SEE ALSO</h2>
+      <ul class="sb links">
+        <li><a href="#benjamin">benjamin(1)</a></li>
+        <li><a href="#solquest">solquest(1)</a></li>
+        <li><a href="#deskbot">deskbot(1)</a></li>
+        <li><a href="#project-quack">project-quack(1)</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="page page-sub" id="solquest" data-name="solquest" data-section="1"
+           data-title="solquest(1) - Benjamin Liu" tabindex="-1">
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man solquest</b></p>
+    <div class="mast" aria-hidden="true"><span>SOLQUEST(1)</span><span class="mast-mid">Portfolio Manual</span><span>SOLQUEST(1)</span></div>
+    <section class="sec">
+      <div class="sh" aria-hidden="true">NAME</div>
+      <h1 class="sb title"><b>solquest</b> - crypto top-down shooter</h1>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SYNOPSIS</h2>
+      <p class="sb opts"><b>solquest</b> <span class="opt">[ React ]</span> <span class="opt">[ Django ]</span> <span class="opt">[ Phaser ]</span></p>
+    </section>
+    <section class="sec">
+      <h2 class="sh">DESCRIPTION</h2>
+      <p class="sb prose">A web-based top-down arcade shooter, built in 24 hours at HopperHacks 2026 by a team of 4.</p>
+      <p class="sb prose">Benjamin engineered gameplay loops and data pipelines with React, Django and Phaser. The team delegated tasks and coordinated under a strict time limit.</p>
+      <figure class="sb fig">
+<pre role="img" aria-label="A bar running from hour 0 to hour 24: one hackathon, a team of 4, one game.">
+00h                          24h
+ [##########################]
+ team of 4, one game</pre>
+        <figcaption>The whole schedule.</figcaption>
+      </figure>
+    </section>
+    <section class="sec">
+      <h2 class="sh">EXIT STATUS</h2>
+      <dl class="sb defs">
+        <div><dt>0</dt><dd>Won the Best Beginner Hackers track at HopperHacks 2026.</dd></div>
+      </dl>
+    </section>
+    <section class="sec">
+      <h2 class="sh">HISTORY</h2>
+      <p class="sb prose">February 2026.</p>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SEE ALSO</h2>
+      <ul class="sb links">
+        <li><a href="#benjamin">benjamin(1)</a></li>
+        <li><a href="#brookrents">brookrents(1)</a></li>
+        <li><a href="#deskbot">deskbot(1)</a></li>
+        <li><a href="#project-quack">project-quack(1)</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="page page-sub" id="deskbot" data-name="deskbot" data-section="1"
+           data-title="deskbot(1) - Benjamin Liu" tabindex="-1">
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man deskbot</b></p>
+    <div class="mast" aria-hidden="true"><span>DESKBOT(1)</span><span class="mast-mid">Portfolio Manual</span><span>DESKBOT(1)</span></div>
+    <section class="sec">
+      <div class="sh" aria-hidden="true">NAME</div>
+      <h1 class="sb title"><b>deskbot</b> - desk robot with object detection</h1>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SYNOPSIS</h2>
+      <p class="sb opts"><b>deskbot</b> <span class="opt">[ OpenCV ]</span> <span class="opt">[ Raspberry Pi Pico ]</span> <span class="opt">[ SSH ]</span></p>
+    </section>
+    <section class="sec">
+      <h2 class="sh">DESCRIPTION</h2>
+      <p class="sb prose">A robot that tells a clean desk from a messy one and drives itself.</p>
+      <figure class="sb fig">
+<pre role="img" aria-label="Three parts. See: OpenCV tells clean desks from messy ones. Drive: a neural network trained in simulation. Move: a Raspberry Pi Pico runs the motors, reachable over SSH.">
++--------+ +---------+ +--------+
+|  SEE   | |  DRIVE  | |  MOVE  |
+| OpenCV | | neural  | |  Pico  |
+| clean  | | network | | motors |
+|   vs   | | trained | |  SSH   |
+| messy  | | in sim  | |        |
++--------+ +---------+ +--------+</pre>
+        <figcaption>The three parts.</figcaption>
+      </figure>
+      <dl class="sb defs">
+        <div><dt>See</dt><dd>Object detection software built with OpenCV spots the differences between clean and messy desks.</dd></div>
+        <div><dt>Drive</dt><dd>A neural network trained in simulation developed the driving policy, so Deskbot handles new environments and issues smoothly.</dd></div>
+        <div><dt>Move</dt><dd>Embedded software on a Raspberry Pi Pico microcontroller controls the motors, with remote access over SSH.</dd></div>
+      </dl>
+    </section>
+    <section class="sec">
+      <h2 class="sh">HISTORY</h2>
+      <p class="sb prose">September 2026 – November 2026.</p>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SEE ALSO</h2>
+      <ul class="sb links">
+        <li><a href="#benjamin">benjamin(1)</a></li>
+        <li><a href="#brookrents">brookrents(1)</a></li>
+        <li><a href="#solquest">solquest(1)</a></li>
+        <li><a href="#project-quack">project-quack(1)</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="page page-sub" id="project-quack" data-name="project-quack" data-section="1"
+           data-title="project-quack(1) - Benjamin Liu" tabindex="-1">
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man project-quack</b></p>
+    <div class="mast" aria-hidden="true"><span>PROJECT-QUACK(1)</span><span class="mast-mid">Portfolio Manual</span><span>PROJECT-QUACK(1)</span></div>
+    <section class="sec">
+      <div class="sh" aria-hidden="true">NAME</div>
+      <h1 class="sb title"><b>project-quack</b> - day-trading LSTM</h1>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SYNOPSIS</h2>
+      <p class="sb opts"><b>project-quack</b> <span class="opt">[ TensorFlow ]</span> <span class="opt">[ Keras ]</span></p>
+    </section>
+    <section class="sec">
+      <h2 class="sh">DESCRIPTION</h2>
+      <figure class="sb fig">
+<pre aria-hidden="true">
+   __
+ &lt;(o )___
+  ( ._&gt; /
+   `---'</pre>
+        <figcaption>quack.</figcaption>
+      </figure>
+      <p class="sb prose">A day-trading model: an LSTM neural network built in TensorFlow and Keras and trained on 10 million+ rows of data.</p>
+      <p class="sb prose">Benjamin managed the data processing, cleaning and input pipelining end to end, and designed the architecture for a full-stack dashboard that visualizes the LSTM's analytics and model performance.</p>
+      <dl class="sb facts">
+        <div><dt>10 million+</dt><dd>rows of training data</dd></div>
+      </dl>
+    </section>
+    <section class="sec">
+      <h2 class="sh">HISTORY</h2>
+      <p class="sb prose">October 2025 – April 2026. Built as a Software Engineer Mentee in Stony Brook, New York.</p>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SEE ALSO</h2>
+      <ul class="sb links">
+        <li><a href="#benjamin">benjamin(1)</a></li>
+        <li><a href="#experience">experience(7)</a></li>
+        <li><a href="#brookrents">brookrents(1)</a></li>
+        <li><a href="#solquest">solquest(1)</a></li>
+        <li><a href="#deskbot">deskbot(1)</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="page page-sub" id="experience" data-name="experience" data-section="7"
+           data-title="experience(7) - Benjamin Liu" tabindex="-1">
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man experience</b></p>
+    <div class="mast" aria-hidden="true"><span>EXPERIENCE(7)</span><span class="mast-mid">Portfolio Manual</span><span>EXPERIENCE(7)</span></div>
+    <section class="sec">
+      <div class="sh" aria-hidden="true">NAME</div>
+      <h1 class="sb title"><b>experience</b> - where Benjamin has worked</h1>
+    </section>
+    <section class="sec">
+      <h2 class="sh">DESCRIPTION</h2>
+      <div class="sb entry">
+        <h3 class="entry-h"><b>Machine Learning Lead</b>, CRIZM</h3>
+        <p class="entry-meta">January 2026 – Present. Stony Brook, New York.</p>
+        <ul class="bul">
+          <li>Built graph neural network models in PyTorch that classify student error types at 75% accuracy.</li>
+          <li>Built the code error classification module, which identifies student programming errors from GraphCodeBERT embeddings.</li>
+          <li>Directed a synthetic-data pipeline that simulates 4 student C-coding behaviors as timestamped code snapshots.</li>
+          <li>Trained a causal transformer that classified those behaviors at 71% accuracy, beating a model that saw only the final snapshot.</li>
+        </ul>
+        <figure class="sb fig">
+<pre role="img" aria-label="Accuracy: graph neural networks, 75 percent on error types. Causal transformer, 71 percent on 4 behaviors.">
+graph neural networks, error types
+[###############.....] 75%
+causal transformer, 4 behaviors
+[##############......] 71%</pre>
+        <figcaption>Classification accuracy.</figcaption>
+      </figure>
+      </div>
+      <div class="sb entry">
+        <h3 class="entry-h"><b>Associate Mechanic/Technician</b>, Round One</h3>
+        <p class="entry-meta">June 2026 – Present. Flushing, New York.</p>
+        <ul class="bul">
+          <li>Trained in mechanical, electrical and technical repairs on arcade machines and bowling lanes.</li>
+          <li>Maintains hardware and software on all machines through weekly maintenance, I/O checks and risk spot evaluations.</li>
+        </ul>
+      </div>
+      <div class="sb entry">
+        <h3 class="entry-h"><b>Software Engineer Mentee</b>, Project Quack</h3>
+        <p class="entry-meta">October 2025 – April 2026. Stony Brook, New York.</p>
+        <ul class="bul">
+          <li>Developed an LSTM neural network in TensorFlow and Keras, trained on 10 million+ rows of data.</li>
+          <li>Designed the architecture for a full-stack dashboard for the model's analytics and performance.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SEE ALSO</h2>
+      <ul class="sb links">
+        <li><a href="#benjamin">benjamin(1)</a></li>
+        <li><a href="#resume">resume(5)</a></li>
+        <li><a href="#project-quack">project-quack(1)</a></li>
+        <li><a href="#skills">skills(7)</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="page page-sub" id="skills" data-name="skills" data-section="7"
+           data-title="skills(7) - Benjamin Liu" tabindex="-1">
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man skills</b></p>
+    <div class="mast" aria-hidden="true"><span>SKILLS(7)</span><span class="mast-mid">Portfolio Manual</span><span>SKILLS(7)</span></div>
+    <section class="sec">
+      <div class="sh" aria-hidden="true">NAME</div>
+      <h1 class="sb title"><b>skills</b> - languages, libraries and tools</h1>
+    </section>
+    <section class="sec">
+      <h2 class="sh">DESCRIPTION</h2>
+      <dl class="sb defs">
+        <div><dt>Languages</dt><dd>C, Python, Java, TypeScript, JavaScript, SQL, HTML, CSS</dd></div>
+        <div><dt>Frameworks and libraries</dt><dd>PyTorch, TensorFlow, Keras, OpenCV, React, Pandas, NumPy, Express, Django, Phaser</dd></div>
+        <div><dt>Developer tools and platforms</dt><dd>Git, GCC, Linux, WSL, Node.js, PostgreSQL, Supabase, Render, Vercel, Raspberry Pi</dd></div>
+      </dl>
+    </section>
+    <section class="sec">
+      <h2 class="sh">EXAMPLES</h2>
+      <dl class="sb defs">
+        <div><dt>brookrents(1)</dt><dd>PostgreSQL, Express, React, Node, ArcJet, Render</dd></div>
+        <div><dt>solquest(1)</dt><dd>React, Django, Phaser</dd></div>
+        <div><dt>deskbot(1)</dt><dd>OpenCV, Raspberry Pi Pico</dd></div>
+        <div><dt>project-quack(1)</dt><dd>TensorFlow, Keras</dd></div>
+      </dl>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SEE ALSO</h2>
+      <ul class="sb links">
+        <li><a href="#benjamin">benjamin(1)</a></li>
+        <li><a href="#brookrents">brookrents(1)</a></li>
+        <li><a href="#solquest">solquest(1)</a></li>
+        <li><a href="#deskbot">deskbot(1)</a></li>
+        <li><a href="#project-quack">project-quack(1)</a></li>
+        <li><a href="#experience">experience(7)</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="page page-sub" id="about" data-name="about" data-section="7"
+           data-title="about(7) - Benjamin Liu" tabindex="-1">
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man about</b></p>
+    <div class="mast" aria-hidden="true"><span>ABOUT(7)</span><span class="mast-mid">Portfolio Manual</span><span>ABOUT(7)</span></div>
+    <section class="sec">
+      <div class="sh" aria-hidden="true">NAME</div>
+      <h1 class="sb title"><b>about</b> - Benjamin Liu in a few lines</h1>
+    </section>
+    <section class="sec">
+      <h2 class="sh">DESCRIPTION</h2>
+      <p class="sb prose">Benjamin Liu is a software engineer and a computer science student at Stony Brook University, in New York.</p>
+      <p class="sb prose">Most of the work so far is machine learning and full-stack web: graph neural networks and a causal transformer at CRIZM, an LSTM for Project Quack, and the web applications BrookRents and SolQuest. Deskbot adds computer vision and embedded software.</p>
+      <p class="sb prose">Away from the keyboard there is a job at Round One, repairing arcade machines and bowling lanes.</p>
+    </section>
+    <section class="sec">
+      <h2 class="sh">EDUCATION</h2>
+      <div class="sb entry">
+        <h3 class="entry-h"><b>Stony Brook University</b>, Stony Brook, New York</h3>
+        <p class="entry-meta">Bachelor of Science in Computer Science. Expected May 2029.</p>
+        <ul class="bul">
+          <li>Relevant coursework: Object Oriented Programming, Data Structures and Algorithms, Systems Programming.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SEE ALSO</h2>
+      <ul class="sb links">
+        <li><a href="#benjamin">benjamin(1)</a></li>
+        <li><a href="#experience">experience(7)</a></li>
+        <li><a href="#skills">skills(7)</a></li>
+        <li><a href="#contact">contact(7)</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="page page-sub" id="resume" data-name="resume" data-section="5"
+           data-title="resume(5) - Benjamin Liu" tabindex="-1">
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man resume</b></p>
+    <div class="mast" aria-hidden="true"><span>RESUME(5)</span><span class="mast-mid">Portfolio Manual</span><span>RESUME(5)</span></div>
+    <section class="sec">
+      <div class="sh" aria-hidden="true">NAME</div>
+      <h1 class="sb title"><b>resume</b> - Benjamin Liu, on one page</h1>
+    </section>
+    <section class="sec">
+      <h2 class="sh">EDUCATION</h2>
+      <div class="sb entry">
+        <h3 class="entry-h"><b>Stony Brook University</b>, Stony Brook, New York</h3>
+        <p class="entry-meta">Bachelor of Science in Computer Science. Expected May 2029.</p>
+        <ul class="bul">
+          <li>Relevant coursework: Object Oriented Programming, Data Structures and Algorithms, Systems Programming</li>
+        </ul>
+      </div>
+    </section>
+    <section class="sec">
+      <h2 class="sh">EXPERIENCE</h2>
+      <div class="sb entry">
+        <h3 class="entry-h"><b>Machine Learning Lead</b>, CRIZM</h3>
+        <p class="entry-meta">January 2026 – Present. Stony Brook, New York.</p>
+        <ul class="bul">
+          <li>Directed a synthetic-data pipeline simulating 4 student C-coding behaviors as timestamped code snapshots; trained a causal transformer that classified them at 71% accuracy, beating a final-snapshot-only model</li>
+          <li>Built the code error classification module to identify student programming errors using GraphCodeBERT embeddings for data input</li>
+          <li>Built graph neural network models in PyTorch that classify student error types at 75% accuracy</li>
+        </ul>
+      </div>
+      <div class="sb entry">
+        <h3 class="entry-h"><b>Associate Mechanic/Technician</b>, Round One</h3>
+        <p class="entry-meta">June 2026 – Present. Flushing, New York.</p>
+        <ul class="bul">
+          <li>Trained in mechanical, electrical, and technical repairs on arcade machines and bowling lanes</li>
+          <li>Maintained hardware and software on all machines through weekly maintenance, I/O checks, and risk spot evaluations</li>
+        </ul>
+      </div>
+      <div class="sb entry">
+        <h3 class="entry-h"><b>Software Engineer Mentee</b>, Project Quack: Day Trading LSTM</h3>
+        <p class="entry-meta">October 2025 – April 2026. Stony Brook, New York.</p>
+        <ul class="bul">
+          <li>Developed an LSTM neural network in TensorFlow and Keras trained on 10 million+ rows of data, managing end-to-end data processing, cleaning, and input pipelining</li>
+          <li>Designed architecture for a full-stack dashboard to visualize LSTM analytics and model performance</li>
+        </ul>
+      </div>
+    </section>
+    <section class="sec">
+      <h2 class="sh">PROJECTS</h2>
+      <div class="sb entry">
+        <h3 class="entry-h"><b>Deskbot</b>: Object Detection</h3>
+        <p class="entry-meta">September 2026 – November 2026.</p>
+        <ul class="bul">
+          <li>Built object detection software using OpenCV that spotted differences between clean/dirty desks</li>
+          <li>Trained a neural network simulation that developed a driving policy for the Deskbot that allowed it to handle new environments and issues smoothly</li>
+          <li>Integrated embedded software into a Raspberry Pi Pico microcontroller with remote SSH capabilities which controlled the Deskbot's motors</li>
+        </ul>
+      </div>
+      <div class="sb entry">
+        <h3 class="entry-h"><b>SolQuest</b>: Crypto Top Down Shooter</h3>
+        <p class="entry-meta">February 2026.</p>
+        <ul class="bul">
+          <li>Built a web-based top-down arcade shooter game in 24 hours for HopperHacks 2026, winning the Best Beginner Hackers track</li>
+          <li>Engineered gameplay loops and data pipelines using React, Django, and Phaser across a 4-person development team through task delegation and coordination under strict time constraints</li>
+        </ul>
+      </div>
+      <div class="sb entry">
+        <h3 class="entry-h"><b>BrookRents</b>: Housing for Stony Brook Students</h3>
+        <p class="entry-meta">October 2025 – February 2026.</p>
+        <ul class="bul">
+          <li>Architected a scalable PERN full-stack web application with a serverless database to match 80+ students with local housing</li>
+          <li>Developed a custom authentication and authorization pipeline that integrated rate limiting and bot detection using ArcJet to ensure user and database security that blocked 1,000+ unauthorized requests</li>
+          <li>Deployed and hosted on Render, serving 20+ daily users</li>
+        </ul>
+      </div>
+    </section>
+    <section class="sec">
+      <h2 class="sh">TECHNICAL SKILLS</h2>
+      <dl class="sb defs">
+        <div><dt>Languages</dt><dd>C, Python, Java, TypeScript, JavaScript, SQL, HTML, CSS</dd></div>
+        <div><dt>Frameworks &amp; Libraries</dt><dd>PyTorch, TensorFlow, Keras, OpenCV, React, Pandas, NumPy, Express, Django, Phaser</dd></div>
+        <div><dt>Developer Tools &amp; Platforms</dt><dd>Git, GCC, Linux, WSL, Node.js, PostgreSQL, Supabase, Render, Vercel, Raspberry Pi</dd></div>
+      </dl>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SEE ALSO</h2>
+      <ul class="sb links">
+        <li><a href="#benjamin">benjamin(1)</a></li>
+        <li><a href="#contact">contact(7)</a></li>
+        <li><a href="#experience">experience(7)</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="page page-sub" id="contact" data-name="contact" data-section="7"
+           data-title="contact(7) - Benjamin Liu" tabindex="-1">
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man contact</b></p>
+    <div class="mast" aria-hidden="true"><span>CONTACT(7)</span><span class="mast-mid">Portfolio Manual</span><span>CONTACT(7)</span></div>
+    <section class="sec">
+      <div class="sh" aria-hidden="true">NAME</div>
+      <h1 class="sb title"><b>contact</b> - how to reach Benjamin</h1>
+    </section>
+    <section class="sec">
+      <h2 class="sh">DESCRIPTION</h2>
+      <p class="sb prose">Benjamin is based in New York. GitHub and LinkedIn are the two ways to get in touch.</p>
+      <dl class="sb defs">
+        <div><dt>GitHub</dt><dd><a class="ext" href="https://github.com/bennnliu" target="_blank" rel="noopener noreferrer">github.com/bennnliu</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a class="ext" href="https://linkedin.com/in/bennnliu8067" target="_blank" rel="noopener noreferrer">linkedin.com/in/bennnliu8067</a></dd></div>
+      </dl>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SEE ALSO</h2>
+      <ul class="sb links">
+        <li><a href="#benjamin">benjamin(1)</a></li>
+        <li><a href="#resume">resume(5)</a></li>
+        <li><a href="#about">about(7)</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="page page-sub" id="help" data-name="help" data-section="1"
+           data-title="help(1) - Benjamin Liu" tabindex="-1">
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man help</b></p>
+    <div class="mast" aria-hidden="true"><span>HELP(1)</span><span class="mast-mid">Portfolio Manual</span><span>HELP(1)</span></div>
+    <section class="sec">
+      <div class="sh" aria-hidden="true">NAME</div>
+      <h1 class="sb title"><b>help</b> - how to read this manual</h1>
+    </section>
+    <section class="sec">
+      <h2 class="sh">DESCRIPTION</h2>
+      <p class="sb prose">This site is laid out like a Unix manual page. Every underlined word is a link, and each project has a page of its own.</p>
+      <p class="sb prose touch-only js-only">Tap any underlined word to open it. The bar at the bottom of the screen has help, back and quit.</p>
+      <p class="sb prose keys-only js-only">A mouse is all you need. The keys below are extra.</p>
+    </section>
+    <section class="sec keys-only js-only">
+      <h2 class="sh">KEYS</h2>
+      <dl class="sb defs keys">
+        <div><dt>tab, shift+tab</dt><dd>Move to the next or previous link.</dd></div>
+        <div><dt>j, k</dt><dd>Move the selected bar down or up.</dd></div>
+        <div><dt>enter</dt><dd>Open the selected link.</dd></div>
+        <div><dt>g, G</dt><dd>Jump to the top or the bottom of the page.</dd></div>
+        <div><dt>h, ?</dt><dd>Open this help. Press again to close it.</dd></div>
+        <div><dt>q</dt><dd>Go back. On benjamin(1), quit to the shell.</dd></div>
+        <div><dt>esc</dt><dd>Close this help.</dd></div>
+      </dl>
+      <p class="sb prose">Scrolling, the back button and every browser shortcut work as usual.</p>
+    </section>
+    <section class="sec">
+      <h2 class="sh">BUGS</h2>
+      <p class="sb prose">q cannot close the browser tab.</p>
+    </section>
+    <section class="sec">
+      <h2 class="sh">SEE ALSO</h2>
+      <ul class="sb links">
+        <li><a href="#benjamin">benjamin(1)</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="page page-sub page-shell" id="shell" data-name="shell" data-section="" data-title="guest@portfolio - Benjamin Liu" tabindex="-1">
+    <h1 class="sb title">guest@portfolio</h1>
+    <div id="shell-miss" hidden>
+      <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man <span data-miss></span></b></p>
+      <p class="sb out">No manual entry for <span data-miss></span></p>
+    </div>
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <b class="cmd">man -k .</b></p>
+    <ul class="sb index">
+      <li data-row><a href="#benjamin" data-default-sel>benjamin (1)</a> <span class="index-d">- software engineer and CS student</span></li>
+      <li data-row><a href="#about">about (7)</a> <span class="index-d">- Benjamin Liu in a few lines</span></li>
+      <li data-row><a href="#brookrents">brookrents (1)</a> <span class="index-d">- housing for Stony Brook students</span></li>
+      <li data-row><a href="#contact">contact (7)</a> <span class="index-d">- how to reach Benjamin</span></li>
+      <li data-row><a href="#deskbot">deskbot (1)</a> <span class="index-d">- desk robot with object detection</span></li>
+      <li data-row><a href="#experience">experience (7)</a> <span class="index-d">- where Benjamin has worked</span></li>
+      <li data-row><a href="#help">help (1)</a> <span class="index-d">- how to read this manual</span></li>
+      <li data-row><a href="#project-quack">project-quack (1)</a> <span class="index-d">- day-trading LSTM</span></li>
+      <li data-row><a href="#resume">resume (5)</a> <span class="index-d">- Benjamin Liu, on one page</span></li>
+      <li data-row><a href="#skills">skills (7)</a> <span class="index-d">- languages, libraries and tools</span></li>
+      <li data-row><a href="#solquest">solquest (1)</a> <span class="index-d">- crypto top-down shooter</span></li>
+    </ul>
+    <p class="sb comment"># You are at the shell. Pick a page above to open its manual.</p>
+    <p class="prompt"><span class="ps1">guest@portfolio:~$</span> <span class="cursor" aria-hidden="true"></span></p>
+  </article>
+
+</main>
+
+<div class="status" id="status">
+  <div class="status-bar">
+    <p class="status-left"><span class="status-long" id="status-long">Manual page </span><span id="status-name">benjamin(1)</span> <span id="status-pos">(END)</span><span class="cursor" aria-hidden="true"></span></p>
+    <div class="status-keys" role="group" aria-label="Pager controls">
+      <button type="button" class="key" data-action="next"><span class="k">tab</span> next link</button>
+      <button type="button" class="key" data-action="open"><span class="k">enter</span> open</button>
+      <button type="button" class="key" data-action="help"><span class="k">h</span> help</button>
+      <button type="button" class="key" data-action="quit"><span class="k">q</span> <span id="status-quit-label">quit</span></button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,329 @@
+/* core.css: tokens, themes, layout shell, home page, status line.
+   Sub-page components live in pages.css. */
+
+/* ---------- tokens ---------- */
+
+:root {
+  color-scheme: light;
+  --paper: #F7F7F3;
+  --ink: #17181C;
+  --muted: #565A63;
+  --link: #1B3FD6;
+  --sel-bg: #1B3FD6;
+  --sel-fg: #F7F7F3;
+  --chip: #E2E7F9;
+  --band: #D8DBE2;
+
+  --fs: 15px;
+  --lh: calc(var(--fs) * 1.25);
+  --gutter: 12px;
+  --indent: 2ch;
+
+  /* private to this file: band height, and the whole status line's height */
+  --bar-h: var(--lh);
+  --status-h: calc(var(--bar-h) + var(--lh));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #111216;
+    --ink: #E8E8E3;
+    --muted: #A3A7B0;
+    --link: #9DB0FF;
+    --sel-bg: #3D5CF0;
+    --sel-fg: #FFFFFF;
+    --chip: #1E2540;
+    --band: #2A2D36;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111216;
+  --ink: #E8E8E3;
+  --muted: #A3A7B0;
+  --link: #9DB0FF;
+  --sel-bg: #3D5CF0;
+  --sel-fg: #FFFFFF;
+  --chip: #1E2540;
+  --band: #2A2D36;
+}
+
+@media (min-width: 600px) {
+  :root { --fs: 16px; --gutter: 3ch; --indent: 4ch; }
+}
+
+@media (min-width: 1200px) {
+  :root { --fs: clamp(15px, 1.25vw, 24px); --indent: 7ch; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  :root { --bar-h: max(44px, var(--lh)); }
+}
+
+/* ---------- base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--paper);
+  scroll-padding-bottom: calc(var(--status-h) + var(--lh));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--fs)/var(--lh) "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-ligatures: none;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, button, pre { font: inherit; font-variant-ligatures: inherit; }
+ul { list-style: none; }
+b { font-weight: 700; }
+[hidden] { display: none !important; }
+
+a {
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+/* ---------- shell and pages ---------- */
+
+.screen,
+.status-bar {
+  width: min(120ch, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* The status line follows .screen, so its height comes off the minimum:
+   a page that fits the window does not scroll. */
+.screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-block: var(--lh);
+}
+
+html.js:not([data-view="shell"]) .screen {
+  min-height: calc(100vh - var(--status-h));
+  min-height: calc(100dvh - var(--status-h));
+}
+
+.page + .page { margin-top: calc(var(--lh) * 2); }
+html.js .page { display: none; margin-top: 0; }
+html.js .page.is-active { display: block; }
+.page:focus { outline: none; }
+
+.prompt, .mast, .sec { margin-top: var(--lh); }
+.page > :first-child { margin-top: 0; }
+
+.ps1, .mast { color: var(--muted); }
+.cmd { font-weight: 700; }
+
+.mast { display: flex; justify-content: space-between; }
+.mast-mid { display: none; }
+
+.sh { font-weight: 700; }
+.sb { margin-left: var(--indent); }
+
+/* ---------- rows, selection, focus ---------- */
+
+[data-row] {
+  position: relative;
+  margin-left: -1ch;
+  padding-left: 1ch;
+}
+
+[data-row] a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* The id keeps these above any component colour in pages.css. */
+#screen .is-selected { background-color: var(--sel-bg); }
+#screen a.is-selected { background-clip: content-box; }
+#screen .is-selected,
+#screen .is-selected * { color: var(--sel-fg); }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+[data-row].is-selected a:focus-visible { outline-color: var(--sel-fg); }
+
+/* ---------- home ---------- */
+
+.name-wrap { container-type: inline-size; }
+
+/* 13.33cqw plus the tracking runs the ink from the body indent to the right
+   margin; the line height puts the baseline where the picked image has it;
+   the height rounds up to whole lines (8 on desktop). */
+.name {
+  margin-left: -.065em;
+  height: 1.2em;
+  height: round(up, 1.03em, var(--lh));
+  color: var(--ink);
+  font-size: 12vw;
+  font-size: 13.333cqw;
+  font-weight: 800;
+  line-height: .97;
+  letter-spacing: .039em;
+  white-space: nowrap;
+}
+
+.synopsis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lh) 2ch;
+}
+
+.syn-cmd { width: 100%; margin-bottom: calc(var(--lh) * -1); }
+
+.chip {
+  position: relative;
+  background-color: var(--chip);
+  background-clip: content-box;
+  font-weight: 400;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: calc((var(--lh) - min(44px, var(--lh) * 2)) / 2) 0;
+}
+
+.w {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.proj + .proj { margin-top: var(--lh); }
+.proj-stack { color: var(--muted); }
+
+.also a { position: relative; display: block; margin-left: 2ch; background-clip: content-box; }
+
+/* ---------- status line ---------- */
+
+.status { display: none; }
+
+html.js .status {
+  display: block;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding-bottom: max(var(--lh), env(safe-area-inset-bottom));
+  background: var(--paper);
+}
+
+html[data-view="shell"] .status { display: none; }
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1ch;
+  height: var(--bar-h);
+  padding-inline: 1ch;
+  background: var(--band);
+}
+
+.status-left {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-long { display: none; }
+
+.status-keys { display: flex; flex: none; gap: 2ch; }
+
+.key {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.key:hover { text-decoration: underline; text-underline-offset: .15em; }
+.key[data-action="next"], .key[data-action="open"] { display: none; }
+
+.cursor {
+  display: inline-block;
+  width: 1ch;
+  height: var(--lh);
+  vertical-align: top;
+  background: var(--sel-bg);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+}
+
+/* ---------- 600px and up ---------- */
+
+@media (min-width: 600px) {
+  .mast-mid { display: inline; }
+
+  /* Hanging indent: wrapped chips line up under the first chip. */
+  .synopsis { padding-left: 10ch; }
+  .syn-cmd { width: 8ch; margin: 0 0 0 -10ch; }
+
+  .proj { display: grid; grid-template-columns: 15ch 1fr; }
+  .proj-name { place-self: start; }
+  .proj-stack { grid-column: 2; }
+
+  .also li { display: flex; gap: 2ch; }
+  .also-k { min-width: 8ch; }
+  .also a { margin-left: 0; }
+
+  .status-long { display: inline; }
+  .status-keys { gap: 3ch; }
+}
+
+@media (min-width: 1000px) {
+  .key[data-action="next"], .key[data-action="open"] { display: block; }
+}
+
+/* ---------- 1200px and up: the picked image ---------- */
+
+@media (min-width: 1200px) {
+  .proj { grid-template-columns: 17ch 54ch 1fr; }
+  .proj-stack { grid-column: 3; }
+  .ln { display: block; }
+
+  .also { display: flex; gap: 7ch; }
+  .also-k { min-width: 0; }
+}
+
+/* ---------- visibility utilities and touch ---------- */
+
+.touch-only { display: none; }
+html:not(.js) .js-only { display: none; }
+
+@media (hover: none) and (pointer: coarse) {
+  .touch-only { display: revert; }
+  .keys-only, .k { display: none; }
+  .key[data-action="next"], .key[data-action="open"] { display: none; }
+  .key { min-width: 44px; min-height: 44px; }
+
+  /* 44px tall links whose background stays one line tall. */
+  .chip, .also a { padding-block: calc((44px - var(--lh)) / 2); }
+  .chip::before { content: none; }
+  .synopsis { row-gap: 0; align-items: center; }
+  .syn-cmd { margin-bottom: 0; }
+  .also li { align-items: center; }
+
+  /* Two short lines can be under 44px; borrow from the blank line around. */
+  .proj-name::after { inset-block: -4px; }
+}
