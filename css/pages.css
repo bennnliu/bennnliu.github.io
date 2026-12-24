@@ -120,6 +120,7 @@
 .page-sub .links li { display: inline; }
 .page-sub .links li:not(:last-child)::after { content: ", "; }
 .page-sub .links a { white-space: nowrap; }
+.page-sub .links .ext { white-space: normal; overflow-wrap: anywhere; }
 
 /* ---------- index ---------- */
 
