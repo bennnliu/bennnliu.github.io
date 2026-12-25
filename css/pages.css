@@ -43,6 +43,8 @@
   white-space: nowrap;
 }
 
+.page-sub :is(.prose, .bul li, .defs dd, .facts > div) { line-height: 1.5; }
+
 /* ---------- facts ---------- */
 
 .page-sub .facts > div {
@@ -94,7 +96,8 @@
   text-indent: -2ch;
 }
 
-.page-sub .bul li::before { content: "- "; }
+.page-sub .bul li::before { content: "- ";
+  content: "- " / ""; }
 
 /* ---------- figures ---------- */
 
@@ -188,3 +191,17 @@
 
 /* The shell has no NAME label above its title, so the title sits flush left like the prompts. */
 .page-sub.page-shell .title { margin-left: 0; }
+
+/* ---------- scanning long pages ---------- */
+
+/* Job and project titles sit left of their details, like man subsections. */
+.page-sub .entry-h { margin-left: calc(var(--indent) / -2); }
+.page-sub .fig figcaption { margin-top: 0; }
+
+@media (hover: none) and (pointer: coarse) {
+  .page-sub .links { display: flex; flex-wrap: wrap; column-gap: 3ch; }
+}
+
+@media (max-width: 599.98px) and (hover: none) and (pointer: coarse) {
+  .page-sub .index a { padding-block: calc(44px - var(--lh)) 0; }
+}

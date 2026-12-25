@@ -55,7 +55,11 @@
 }
 
 @media (min-width: 1200px) {
-  :root { --fs: clamp(15px, 1.25vw, 24px); --indent: 7ch; }
+  :root { --fs: 16px; --indent: 5ch; }
+}
+
+@media (min-width: 2200px) {
+  :root { --fs: 18px; }
 }
 
 @media (hover: none) and (pointer: coarse) {
@@ -145,14 +149,28 @@ html.js .page.is-active { display: block; }
   inset: 0;
 }
 
-/* The id keeps these above any component colour in pages.css. */
-#screen .is-selected { background-color: var(--sel-bg); }
-#screen a.is-selected { background-clip: content-box; }
-#screen .is-selected,
-#screen .is-selected * { color: var(--sel-fg); }
+/* The id keeps these above any component colour in pages.css.
+   On touch the bar would look like something already tapped, so rows flash
+   while pressed instead. */
+@media not all and (hover: none) and (pointer: coarse) {
+  #screen .is-selected { background-color: var(--sel-bg); }
+  #screen a.is-selected { background-clip: content-box; }
+  #screen .is-selected,
+  #screen .is-selected * { color: var(--sel-fg); }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  #screen [data-row]:active,
+  #screen a:active { background-color: var(--chip); }
+}
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-[data-row].is-selected a:focus-visible { outline-color: var(--sel-fg); }
+@media not all and (hover: none) and (pointer: coarse) {
+  [data-row].is-selected a:focus-visible { outline-color: var(--sel-fg); }
+}
+
+/* Shows where [ projects ] went when the page is too short to scroll. */
+#projects:target > .sh { width: fit-content; background: var(--ink); color: var(--paper); }
 
 /* ---------- home ---------- */
 
@@ -164,10 +182,10 @@ html.js .page.is-active { display: block; }
 .name {
   margin-left: -.065em;
   height: 1.2em;
-  height: round(up, 1.03em, var(--lh));
+  height: round(up, 1.15em, var(--lh));
   color: var(--ink);
   font-size: 12vw;
-  font-size: 13.333cqw;
+  font-size: min(13.333cqw, 6em);
   font-weight: 800;
   line-height: .97;
   letter-spacing: .039em;
@@ -252,7 +270,8 @@ html[data-view="shell"] .status { display: none; }
   cursor: pointer;
 }
 
-.key:hover { text-decoration: underline; text-underline-offset: .15em; }
+.key:hover { background: var(--sel-bg); color: var(--sel-fg); }
+html[data-view="benjamin"] .key[data-action="home"] { display: none; }
 .key[data-action="next"], .key[data-action="open"] { display: none; }
 
 .cursor {
@@ -298,12 +317,28 @@ html[data-view="shell"] .status { display: none; }
 /* ---------- 1200px and up: the picked image ---------- */
 
 @media (min-width: 1200px) {
-  .proj { grid-template-columns: 17ch 54ch 1fr; }
+  .screen,
+  .status-bar { width: min(115ch, 100% - 2 * var(--gutter)); }
+
+  .proj { grid-template-columns: 15ch 54ch 1fr; }
   .proj-stack { grid-column: 3; }
   .ln { display: block; }
 
   .also { display: flex; gap: 7ch; }
   .also-k { min-width: 0; }
+}
+
+/* ---------- short desktop windows: keep the home page on one screen ---------- */
+
+@media (min-width: 1200px) and (max-height: 800px) {
+  .proj + .proj { margin-top: calc(var(--lh) / 2); }
+}
+
+@media (min-width: 1200px) and (max-height: 729px) {
+  .proj + .proj { margin-top: 0; }
+  .screen { padding-block: calc(var(--lh) / 2); }
+  html.js .status { padding-bottom: 0; }
+  .name { font-size: 4em; }
 }
 
 /* ---------- visibility utilities and touch ---------- */
@@ -326,4 +361,21 @@ html:not(.js) .js-only { display: none; }
 
   /* Two short lines can be under 44px; borrow from the blank line around. */
   .proj-name::after { inset-block: -4px; }
+}
+
+/* ---------- small phones and landscape phones ---------- */
+
+@media (max-width: 599.98px) {
+  /* Tighter brackets, so the six links take two rows instead of three. */
+  .chip { word-spacing: -1ch; }
+  /* Room for home, help and back next to the page name. */
+  html.js:not([data-view="benjamin"]) #status-pos { display: none; }
+}
+
+@media (max-height: 500px) and (hover: none) and (pointer: coarse) {
+  :root { --status-h: var(--bar-h); }
+  .screen { padding-block: calc(var(--lh) / 2); }
+  .prompt ~ .mast { display: none; }
+  .name { font-size: min(13.333cqw, 18vh); }
+  html.js .status { padding-bottom: env(safe-area-inset-bottom); }
 }

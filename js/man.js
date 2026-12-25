@@ -120,11 +120,28 @@
     barFor(selectedLink).scrollIntoView({ block: 'nearest' });
   }
 
-  // j and k: move by one, stop at the ends, take focus along.
+  // Whether any of the link's bar is in the window, above the status line.
+  function onScreen(link) {
+    const box = barFor(link).getBoundingClientRect();
+    const status = byId('status');
+    const statusHeight = status ? status.offsetHeight : 0;
+    return box.bottom > 0 && box.top < window.innerHeight - statusHeight;
+  }
+
+  // j and k: move by one, stop at the ends, take focus along. When the bar is
+  // off screen they pick it up from what the reader can see, or scroll a little.
   // Returns false when there was nowhere to go.
   function step(delta) {
     const links = pageLinks();
-    const link = links[links.indexOf(selectedLink) + delta];
+    let link = links[links.indexOf(selectedLink) + delta];
+    if (selectedLink && !onScreen(selectedLink)) {
+      const visible = links.filter(onScreen);
+      if (!visible.length) {
+        window.scrollBy(0, delta * 3 * parseFloat(getComputedStyle(document.body).lineHeight));
+        return true;
+      }
+      link = visible[delta > 0 ? 0 : visible.length - 1];
+    }
     if (!link) return false;
     select(link);
     link.focus({ preventScroll: true });
@@ -294,8 +311,14 @@
     }
   }
 
+  // Never follow a link the reader cannot see: bring it into view first.
   function open() {
-    if (selectedLink) selectedLink.click();
+    if (!selectedLink) return;
+    if (onScreen(selectedLink)) {
+      selectedLink.click();
+    } else {
+      showSelected();
+    }
   }
 
   // ---------- Events ----------
@@ -333,8 +356,10 @@
         back();
         return true;
       case 'Enter':
-        // A focused link or button already handles enter by itself.
-        if (event.shiftKey || target.closest('a, button')) return false;
+        // A focused button, or the selected link itself, handles enter by itself.
+        // If the mouse moved the bar off the focused link, the bar wins.
+        if (event.shiftKey || target.closest('button')) return false;
+        if (target.closest('a') && target.closest('a') === selectedLink) return false;
         open();
         return true;
     }
@@ -388,6 +413,7 @@
   const buttonActions = {
     next: selectNextWrapping,
     open: open,
+    home: function () { go(HOME); },
     help: help,
     quit: quit
   };
@@ -414,6 +440,11 @@
     } catch (e) {
       // Not allowed in some embedded frames; only scroll memory is affected.
     }
+
+    // Focus moves to the page when it opens, so give screen readers a name to say.
+    document.querySelectorAll('.page').forEach(function (el) {
+      el.setAttribute('aria-label', el.dataset.name + ' manual page');
+    });
 
     // The HTML marks one row as selected; from here on select() does that.
     document.querySelectorAll('.is-selected').forEach(function (el) {
